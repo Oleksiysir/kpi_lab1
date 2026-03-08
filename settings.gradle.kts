@@ -1,0 +1,1 @@
+rootProject.name = "kpi_lab1"
