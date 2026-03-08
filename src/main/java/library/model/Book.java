@@ -9,6 +9,9 @@ public class Book {
     private boolean isAvailable;
 
     public Book(int id, String title, String author){
+        if (id <= 0) throw new IllegalArgumentException("ID має бути позитивним числом.");
+        if (title == null || title.isEmpty()) throw new IllegalArgumentException("Назва не може бути порожньою.");
+        if (author == null || author.isEmpty()) throw new IllegalArgumentException("Поле автор не може бути порожнім.");
         this.id = id;
         this.title = title;
         this.author = author;

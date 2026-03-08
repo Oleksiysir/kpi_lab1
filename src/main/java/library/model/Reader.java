@@ -10,6 +10,8 @@ public class Reader {
     private List<Book> borrowedBooks;
 
     public Reader(int id, String name){
+        if (id <= 0) throw new IllegalArgumentException("ID має бути позитивним числом.");
+        if (name == null || name.isEmpty()) throw new IllegalArgumentException("Ім'я не може бути порожнім.");
         this.id = id;
         this.name = name;
         borrowedBooks = new ArrayList<>();
