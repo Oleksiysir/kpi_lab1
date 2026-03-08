@@ -1,5 +1,8 @@
 package library.model;
 
+import library.service.FileDataService;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -48,8 +51,9 @@ public class Library {
         }
     }
 
-    public List<Book> SortBooks(){
-        return books.stream().sorted(Comparator.comparing(Book::getTitle)).collect(Collectors.toList());
+    public void ExportAndSortBooks(FileDataService fileDataService, String fileName) throws IOException {
+        List<Book> sortedBooks = books.stream().sorted(Comparator.comparing(Book::getTitle)).collect(Collectors.toList());
+        fileDataService.SaveBooks(books, fileName);
     }
 }
 
