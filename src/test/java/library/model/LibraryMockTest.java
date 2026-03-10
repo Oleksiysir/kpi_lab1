@@ -35,7 +35,7 @@ class LibraryMockTest{
         when(fileFactory.getWriter(anyString())).thenReturn(printWriter);
 
         List<Book> books = List.of(new Book(1, "Clean Code", "Robert Martin"));
-        fileDataService.SaveBooks(books, "test.csv");
+        fileDataService.saveBooks(books, "test.csv");
 
         assertEquals("1, Clean Code, Robert Martin", out.toString().trim());
     }
@@ -48,7 +48,7 @@ class LibraryMockTest{
 
         when(fileFactory.getReader(anyString())).thenReturn(reader);
 
-        List<Book> result = fileDataService.LoadBooks("test.csv");
+        List<Book> result = fileDataService.loadBooks("test.csv");
 
         assertEquals(1, result.size());
         Book book = result.getFirst();

@@ -33,7 +33,7 @@ public class Main {
                         }
 
                         int id = Integer.parseInt(parts[0]);
-                        library.AddBook(new Book(id, parts[1], parts[2]));
+                        library.addBook(new Book(id, parts[1], parts[2]));
                         System.out.println("Книгу додано успішно.");
                     }
 
@@ -47,30 +47,40 @@ public class Main {
                         }
 
                         int id = Integer.parseInt(parts[0]);
-                        library.AddReader(new Reader(id, parts[1]));
+                        library.addReader(new Reader(id, parts[1]));
                         System.out.println("Читача зареєстровано.");
                     }
 
                     case 3 -> {
-                        System.out.println("Введіть ID читача та ID книги:");
-                        library.IssueBook(ReadInt(sc), ReadInt(sc));
+                        System.out.println("Введіть [ID читача] та [ID книги]:");
+                        sc.nextLine();
+                        String[] parts = sc.nextLine().trim().split("\\s+");
+
+                        if (parts.length != 2) {
+                            throw new IllegalArgumentException("Невірний формат! Потрібно два числа: [ID читача] [ID книги]");
+                        }
+
+                        int readerId = Integer.parseInt(parts[0]);
+                        int bookId = Integer.parseInt(parts[1]);
+
+                        library.issueBook(readerId, bookId);
                         System.out.println("Книгу видано успішно.");
                     }
 
                     case 4 -> {
                         System.out.println("Експорт даних...");
-                        library.ExportAndSortBooks(fileDataService, "library_data.csv");
+                        library.exportAndSortBooks(fileDataService, "library_data.csv");
                         System.out.println("Дані збережено у library_data.csv.");
                     }
 
                     case 5 -> {
                         System.out.println("Імпорт Даних...");
-                        library.ImportBooks(fileDataService, "library_data.csv");
+                        library.importBooks(fileDataService, "library_data.csv");
                         System.out.println("Дані успішно завантажено.");
                     }
 
                     case 6 -> {
-                        List<Book> books = library.GetAllBooks();
+                        List<Book> books = library.getAllBooks();
                         for (Book b : books){
                             System.out.println(b.toString());
                         }
@@ -81,7 +91,7 @@ public class Main {
                         sc.nextLine();
                         String[] parts = sc.nextLine().trim().split("\\s+");
                         if (parts.length == 1) {
-                            library.RemoveBook(Integer.parseInt(parts[0]));
+                            library.removeBook(Integer.parseInt(parts[0]));
                             System.out.println("Книгу видалено з фонду.");
                         }
                         else {
@@ -94,12 +104,29 @@ public class Main {
                         sc.nextLine();
                         String[] parts = sc.nextLine().trim().split("\\s+");
                         if (parts.length == 1) {
-                            library.RemoveReader(Integer.parseInt(parts[0]));
+                            library.removeReader(Integer.parseInt(parts[0]));
                             System.out.println("Читача видалено. Його книги повернуто в бібліотеку.");
                         }
                         else {
                             System.out.println("Некоректний ввід.");
                         }
+                    }
+
+                    case 9 -> {
+                        System.out.println("Введіть [ID читача] та [ID книги]:");
+
+                        sc.nextLine();
+                        String[] parts = sc.nextLine().trim().split("\\s+");
+
+                        if (parts.length != 2) {
+                            throw new IllegalArgumentException("Невірний формат! Потрібно два числа: [ID читача] [ID книги]");
+                        }
+
+                        int readerId = Integer.parseInt(parts[0]);
+                        int bookId = Integer.parseInt(parts[1]);
+
+                        library.returnBook(readerId, bookId);
+                        System.out.println("Книгу повернуто успішно.");
                     }
 
                     case 0 -> {
@@ -126,7 +153,8 @@ public class Main {
         System.out.println("\n--- МЕНЮ ---");
         System.out.println("1. Додати книгу | 2. Додати читача | 3. Видати книгу");
         System.out.println("4. Експорт (CSV) | 5. Імпорт (CSV) | 6. Показати всі книги");
-        System.out.println("7. Видалити книгу | 8. Видалити читача | 0. Вихід");
+        System.out.println("7. Видалити книгу | 8. Видалити читача | 9. Забрати книгу");
+        System.out.println("0. Вихід");
         System.out.println("Вибір: ");
     }
 

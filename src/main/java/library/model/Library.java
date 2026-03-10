@@ -13,14 +13,14 @@ public class Library {
     private List<Book> books = new ArrayList<>();
     private List<Reader> readers = new ArrayList<>();
 
-    public void AddBook(Book book) {
-        if (FindBookById(book.getId()) != null){
+    public void addBook(Book book) {
+        if (findBookById(book.getId()) != null){
             throw new IllegalArgumentException("Книга з ID " + book.getId() + " вже існує.");
         }
         books.add(book);
     }
-    public void RemoveBook (int id) {
-        Book book = FindBookById(id);
+    public void removeBook (int id) {
+        Book book = findBookById(id);
         if (book == null){
             throw new NoSuchElementException("Книги з таким ID не існує.");
         }
@@ -33,66 +33,66 @@ public class Library {
         books.remove(book);
     }
 
-    public void AddReader(Reader reader) {
-        if (FindReaderById(reader.getId()) != null){
+    public void addReader(Reader reader) {
+        if (findReaderById(reader.getId()) != null){
             throw new IllegalArgumentException("Читач з ID " + reader.getId() + " вже існує.");
         }
         readers.add(reader);
     }
-    public void RemoveReader(int id) {
-        Reader reader = FindReaderById(id);
+    public void removeReader(int id) {
+        Reader reader = findReaderById(id);
         if (reader == null){
             throw new NoSuchElementException("Читача з таким ID не існує.");
         }
 
         for (Book book : reader.getBorrowedBooks()){
-            book.MarkAsReturned();
+            book.markAsReturned();
         }
         readers.remove(reader);
     }
 
-    public Book FindBookById(int id){
+    public Book findBookById(int id){
         return books.stream().filter(b -> b.getId() == id).findFirst().orElse(null);
     }
 
-    public Reader FindReaderById(int id){
+    public Reader findReaderById(int id){
         return readers.stream().filter(r -> r.getId() == id).findFirst().orElse(null);
     }
 
-    public List<Book> GetAllBooks() { return new ArrayList<>(books); }
-    public List<Reader> GetAllReaders() { return new ArrayList<>(readers); }
+    public List<Book> getAllBooks() { return new ArrayList<>(books); }
+    public List<Reader> getAllReaders() { return new ArrayList<>(readers); }
 
-    public void IssueBook(int readerId, int bookId){
-        Book book = FindBookById(bookId);
-        Reader reader = FindReaderById(readerId);
+    public void issueBook(int readerId, int bookId){
+        Book book = findBookById(bookId);
+        Reader reader = findReaderById(readerId);
 
         if (book == null) throw new NoSuchElementException("Книгу не знайдено!");
         if (reader == null) throw new NoSuchElementException("Читача не знайдено!");
 
-        book.MarkAsBorrowed();
-        reader.AddBorrowedBook(book);
+        book.markAsBorrowed();
+        reader.addBorrowedBook(book);
     }
 
-    public void ReturnBook (int readerId, int bookId){
-        Book book = FindBookById(bookId);
-        Reader reader = FindReaderById((readerId));
+    public void returnBook (int readerId, int bookId){
+        Book book = findBookById(bookId);
+        Reader reader = findReaderById((readerId));
 
         if (book != null && reader != null){
-            book.MarkAsReturned();
-            reader.RemoveBorrowedBook(book);
+            book.markAsReturned();
+            reader.removeBorrowedBook(book);
         }
     }
 
-    public void ExportAndSortBooks(CsvFileDataService fileDataService, String fileName) throws IOException {
+    public void exportAndSortBooks(CsvFileDataService fileDataService, String fileName) throws IOException {
         List<Book> sortedBooks = books.stream().sorted(Comparator.comparing(Book::getTitle)).collect(Collectors.toList());
-        fileDataService.SaveBooks(books, fileName);
+        fileDataService.saveBooks(books, fileName);
     }
 
-    public void ImportBooks(CsvFileDataService fileDataService, String fileName) throws IOException{
-        List<Book> imported = fileDataService.LoadBooks(fileName);
+    public void importBooks(CsvFileDataService fileDataService, String fileName) throws IOException{
+        List<Book> imported = fileDataService.loadBooks(fileName);
         for (Book b : imported){
-            if (FindBookById(b.getId())== null){
-                AddBook(b);
+            if (findBookById(b.getId())== null){
+                addBook(b);
             }
         }
     }

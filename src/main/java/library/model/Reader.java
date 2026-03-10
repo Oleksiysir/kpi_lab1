@@ -17,11 +17,11 @@ public class Reader {
         borrowedBooks = new ArrayList<>();
     }
 
-    public void AddBorrowedBook (Book book){
+    public void addBorrowedBook (Book book){
         borrowedBooks.add(book);
     }
 
-    public void RemoveBorrowedBook(Book book){
+    public void removeBorrowedBook(Book book){
         borrowedBooks.remove(book);
     }
 

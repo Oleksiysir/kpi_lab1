@@ -18,12 +18,12 @@ public class Book {
         this.isAvailable = true;
     }
 
-    public void MarkAsBorrowed(){
+    public void markAsBorrowed(){
         if (!isAvailable) throw new IllegalStateException("Книга вже видана!");
         this.isAvailable = false;
     }
 
-    public void MarkAsReturned(){
+    public void markAsReturned(){
         this.isAvailable = true;
     }
 

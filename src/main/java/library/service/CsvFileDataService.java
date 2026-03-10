@@ -10,7 +10,7 @@ public class CsvFileDataService {
 
     public FileFactory fileFactory = new FileFactory();
 
-    public void SaveBooks(List<Book> books, String fileName) throws IOException {
+    public void saveBooks(List<Book> books, String fileName) throws IOException {
         try (PrintWriter writer = fileFactory.getWriter(fileName)){
             for (Book b : books){
                 writer.println(b.getId() + ", " + b.getTitle() + ", " + b.getAuthor() );
@@ -18,7 +18,7 @@ public class CsvFileDataService {
         }
     }
 
-    public List<Book> LoadBooks(String fileName) throws IOException {
+    public List<Book> loadBooks(String fileName) throws IOException {
         List<Book> loadedBooks = new ArrayList<>();
         try (BufferedReader reader = fileFactory.getReader(fileName)) {
             String line;
