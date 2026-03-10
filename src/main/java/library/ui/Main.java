@@ -4,7 +4,6 @@ import library.model.Book;
 import library.model.Library;
 import library.model.Reader;
 import library.service.CsvFileDataService;
-import library.service.FileDataService;
 
 import java.util.InputMismatchException;
 import java.util.List;
@@ -13,7 +12,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args){
         Library library = new Library();
-        FileDataService fileDataService = new CsvFileDataService();
+        CsvFileDataService fileDataService = new CsvFileDataService();
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Вітаємо у системі 'Library Space'!");

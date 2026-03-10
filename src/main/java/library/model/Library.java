@@ -1,8 +1,7 @@
 package library.model;
 
-import library.service.FileDataService;
+import library.service.CsvFileDataService;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -84,12 +83,12 @@ public class Library {
         }
     }
 
-    public void ExportAndSortBooks(FileDataService fileDataService, String fileName) throws IOException {
+    public void ExportAndSortBooks(CsvFileDataService fileDataService, String fileName) throws IOException {
         List<Book> sortedBooks = books.stream().sorted(Comparator.comparing(Book::getTitle)).collect(Collectors.toList());
         fileDataService.SaveBooks(books, fileName);
     }
 
-    public void ImportBooks(FileDataService fileDataService, String fileName) throws IOException{
+    public void ImportBooks(CsvFileDataService fileDataService, String fileName) throws IOException{
         List<Book> imported = fileDataService.LoadBooks(fileName);
         for (Book b : imported){
             if (FindBookById(b.getId())== null){

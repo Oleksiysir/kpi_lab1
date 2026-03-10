@@ -6,20 +6,21 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CsvFileDataService implements FileDataService {
-    @Override
+public class CsvFileDataService {
+
+    public FileFactory fileFactory = new FileFactory();
+
     public void SaveBooks(List<Book> books, String fileName) throws IOException {
-        try (PrintWriter writer = new PrintWriter(new FileWriter(fileName))){
+        try (PrintWriter writer = fileFactory.getWriter(fileName)){
             for (Book b : books){
                 writer.println(b.getId() + ", " + b.getTitle() + ", " + b.getAuthor() );
             }
         }
     }
 
-    @Override
     public List<Book> LoadBooks(String fileName) throws IOException {
         List<Book> loadedBooks = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+        try (BufferedReader reader = fileFactory.getReader(fileName)) {
             String line;
             while ((line = reader.readLine()) != null ){
                 String[] parts = line.split(",");

@@ -1,11 +1,8 @@
 package library.model;
 
-import library.service.CsvFileDataService;
-import library.service.FileDataService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
 import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -100,15 +97,6 @@ public class LibraryTest {
     }
 
     @Test
-    void testAddReaderSuccess() {
-        Reader reader = new Reader(1, "alex");
-        library.AddReader(reader);
-
-        assertEquals(1, library.GetAllReaders().size(), "У бібліотеці має бути 1 читач");
-        assertEquals(reader, library.FindReaderById(1), "Читачі мають співпадати");
-    }
-
-    @Test
     void testIssueMultipleBooksToSingleReader() {
         Reader reader = new Reader(1, "Марія");
         Book book1 = new Book(101, "Clean Architecture", "Robert Martin");
@@ -125,4 +113,14 @@ public class LibraryTest {
         assertTrue(reader.getBorrowedBooks().contains(book1));
         assertTrue(reader.getBorrowedBooks().contains(book2));
     }
+
+    @Test
+    void testAddReaderSuccess() {
+        Reader reader = new Reader(1, "alex");
+        library.AddReader(reader);
+
+        assertEquals(1, library.GetAllReaders().size(), "У бібліотеці має бути 1 читач");
+        assertEquals(reader, library.FindReaderById(1), "Читачі мають співпадати");
+    }
+
 }
